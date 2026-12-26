@@ -897,33 +897,63 @@
         `;
       } else if (state.activeRefTab === 'weapons') {
         el.innerHTML = `
-          <div class="grid-2">
-            <div class="subcard hi-success">
-              <div class="title-row" style="justify-content:space-between;"><span class="subcard-title" style="margin:0;">扇子《明川藥典》</span><span class="badge badge-success">開荒必拿</span></div>
-              <p>能自己補血、續航極高。單人打 Boss 或探索不熟彈反時，容錯率全武器最高。</p>
+          <div class="stack">
+            <div class="item-ref-card" style="border-color: var(--success-line);">
+              <img class="item-icon" src="assets/weapons/weapon_fan.jpg" alt="扇子《明川藥典》示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px;">
+                  <span class="subcard-title" style="margin:0;">扇子《明川藥典》</span>
+                  <span class="badge badge-success">開荒必拿</span>
+                </div>
+                <p>能自己補血、續航極高。單人打 Boss 或探索不熟彈反時，容錯率全武器最高。</p>
+                <span class="item-tag">定位：治療／續航・手繪參考圖</span>
+              </div>
             </div>
-            <div class="subcard hi-primary">
-              <div class="title-row" style="justify-content:space-between;"><span class="subcard-title" style="margin:0;">長劍《無名劍法》</span><span class="badge badge-primary">初期主力</span></div>
-              <p>開局自帶，手感均衡、揮砍俐落還有劍氣。搭「奶扇」就是零課最穩開荒組合。</p>
+            <div class="item-ref-card" style="border-color: var(--primary-line);">
+              <img class="item-icon" src="assets/weapons/weapon_sword.svg" alt="長劍《無名劍法》示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px;">
+                  <span class="subcard-title" style="margin:0;">長劍《無名劍法》</span>
+                  <span class="badge badge-primary">初期主力</span>
+                </div>
+                <p>開局自帶，手感均衡、揮砍俐落還有劍氣。搭「奶扇」就是零課最穩開荒組合。</p>
+                <span class="item-tag">定位：均衡輸出・靈活劍氣</span>
+              </div>
             </div>
-            <div class="subcard">
-              <div class="subcard-title">槍（八方風雷槍等）</div>
-              <p>攻擊距離長、範圍穩，偏坦克／輔助，也能跟長劍搭著用。</p>
+            <div class="item-ref-card">
+              <img class="item-icon" src="assets/weapons/weapon_spear.svg" alt="槍示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">槍（八方風雷槍等）</div>
+                <p>攻擊距離長、範圍穩，偏坦克／輔助，也能跟長劍搭著用。</p>
+                <span class="item-tag">定位：長距控制／承傷輔助</span>
+              </div>
             </div>
-            <div class="subcard">
-              <div class="subcard-title">陌刀／大刀《嗟夫刀法》</div>
-              <p>單下傷害高、霸體感強，但攻速較慢，適合喜歡重擊手感的玩家。</p>
+            <div class="item-ref-card">
+              <img class="item-icon" src="assets/weapons/weapon_moblade.svg" alt="陌刀／大刀《嗟夫刀法》示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">陌刀／大刀《嗟夫刀法》</div>
+                <p>單下傷害高、霸體感強，但攻速較慢，適合喜歡重擊手感的玩家。</p>
+                <span class="item-tag">定位：重擊爆發／高霸體</span>
+              </div>
             </div>
-            <div class="subcard">
-              <div class="subcard-title">傘《九重春色》</div>
-              <p>遠程風箏與空中攻擊很帥，但操作節奏較特別，建議到開封後再偷師來玩。</p>
+            <div class="item-ref-card">
+              <img class="item-icon" src="assets/weapons/weapon_umbrella.svg" alt="傘《九重春色》示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">傘《九重春色》</div>
+                <p>遠程風箏與空中攻擊很帥，但操作節奏較特別，建議到開封後再偷師來玩。</p>
+                <span class="item-tag">定位：遠程風箏／空中連段</span>
+              </div>
             </div>
-            <div class="subcard">
-              <div class="subcard-title">雙刀／繩鏢</div>
-              <p>攻速快、動作華麗（雙刀偏 PvP），但前期身板脆、上手門檻高，新手先放著。</p>
+            <div class="item-ref-card">
+              <img class="item-icon" src="assets/weapons/weapon_dual_blades.svg" alt="雙刀／繩鏢示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">雙刀／繩鏢</div>
+                <p>攻速快、動作華麗（雙刀偏 PvP），但前期身板脆、上手門檻高，新手先放著。</p>
+                <span class="item-tag">定位：高速連擊／高機動</span>
+              </div>
             </div>
           </div>
-          <div class="note-box"><strong>切武器提醒：</strong>可同時帶兩把武器，戰鬥中按十字鍵 <strong>↓</strong> 切換——殘血切扇子補一下、補滿切回劍繼續砍！</div>
+          <div class="note-box"><strong>切武器提醒：</strong>可同時帶兩把武器，戰鬥中按十字鍵 <strong>↓</strong> 切換——殘血切扇子補一下、補滿切回劍繼續砍！（扇子為彩繪示意圖，其餘 5 把為向量示意圖。）</div>
         `;
       } else {
         el.innerHTML = `

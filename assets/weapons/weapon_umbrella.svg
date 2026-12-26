@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2c3f44"/>
+      <stop offset="100%" stop-color="#172226"/>
+    </radialGradient>
+    <linearGradient id="canopy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d5da"/>
+      <stop offset="55%" stop-color="#d48a9c"/>
+      <stop offset="100%" stop-color="#8c475a"/>
+    </linearGradient>
+    <linearGradient id="bamboo" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b88e56"/>
+      <stop offset="100%" stop-color="#6b4d28"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#bg)"/>
+  <circle cx="128" cy="108" r="82" fill="#f2a6b8" opacity="0.08"/>
+  <g transform="rotate(-24 128 134)">
+    <!-- Handle -->
+    <rect x="124" y="96" width="8" height="122" rx="3" fill="url(#bamboo)" stroke="#3e2b15" stroke-width="1.2"/>
+    <path d="M124,218 C124,234 140,234 140,220" fill="none" stroke="url(#bamboo)" stroke-width="6" stroke-linecap="round"/>
+    <!-- Canopy -->
+    <path d="M40,120 C56,56 100,40 128,40 C156,40 200,56 216,120 Q194,110 172,120 Q150,110 128,120 Q106,110 84,120 Q62,110 40,120 Z" fill="url(#canopy)" stroke="#682f3f" stroke-width="1.5"/>
+    <!-- Ribs -->
+    <path d="M128,42 L84,119 M128,42 L106,115 M128,42 L128,120 M128,42 L150,115 M128,42 L172,119" stroke="#f7e6ea" stroke-width="1.3" opacity="0.6"/>
+    <!-- Top finial -->
+    <circle cx="128" cy="38" r="5" fill="#e5c068" stroke="#6b4d28" stroke-width="1.2"/>
+    <!-- Blossom petals -->
+    <circle cx="102" cy="84" r="4" fill="#fff0f3" opacity="0.85"/>
+    <circle cx="154" cy="78" r="5" fill="#fff0f3" opacity="0.85"/>
+    <circle cx="166" cy="96" r="3.5" fill="#fff0f3" opacity="0.75"/>
+  </g>
+</svg>
