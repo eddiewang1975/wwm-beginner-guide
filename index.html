@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>燕雲十六聲｜無課新手開荒 Space（止步開封篇）</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --surface: #f1eee7;
+      --border: #dfd9cc;
+      --border-soft: #ebe6db;
+      --text: #1f2421;
+      --muted: #5c655f;
+      --primary: #0f766e;
+      --primary-fg: #ffffff;
+      --primary-soft: rgba(15, 118, 110, 0.11);
+      --primary-line: rgba(15, 118, 110, 0.30);
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.11);
+      --success-line: rgba(21, 128, 61, 0.32);
+      --warning: #b45309;
+      --warning-soft: rgba(180, 83, 9, 0.11);
+      --warning-line: rgba(180, 83, 9, 0.32);
+      --accent: #0369a1;
+      --accent-soft: rgba(3, 105, 161, 0.11);
+      --accent-line: rgba(3, 105, 161, 0.30);
+      --shadow: 0 1px 2px rgba(20, 24, 21, 0.04), 0 6px 20px rgba(20, 24, 21, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111514;
+        --card: #181e1c;
+        --surface: #202825;
+        --border: #2c3733;
+        --border-soft: #242e2a;
+        --text: #eef2f0;
+        --muted: #9aa7a1;
+        --primary: #2dd4bf;
+        --primary-fg: #0b1916;
+        --primary-soft: rgba(45, 212, 191, 0.14);
+        --primary-line: rgba(45, 212, 191, 0.36);
+        --success: #4ade80;
+        --success-soft: rgba(74, 222, 128, 0.14);
+        --success-line: rgba(74, 222, 128, 0.36);
+        --warning: #fbbf24;
+        --warning-soft: rgba(251, 191, 36, 0.14);
+        --warning-line: rgba(251, 191, 36, 0.36);
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.14);
+        --accent-line: rgba(56, 189, 248, 0.36);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #111514;
+      --card: #181e1c;
+      --surface: #202825;
+      --border: #2c3733;
+      --border-soft: #242e2a;
+      --text: #eef2f0;
+      --muted: #9aa7a1;
+      --primary: #2dd4bf;
+      --primary-fg: #0b1916;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-line: rgba(45, 212, 191, 0.36);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --success-line: rgba(74, 222, 128, 0.36);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --warning-line: rgba(251, 191, 36, 0.36);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-line: rgba(56, 189, 248, 0.36);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    @media (min-width: 640px) {
+      .wrap { padding: 32px 24px 64px; gap: 20px; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 640px) {
+      .card { padding: 20px 22px; }
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .pill-primary {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .meta-text { font-size: 12px; color: var(--muted); }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    @media (min-width: 640px) {
+      h1 { font-size: 25px; }
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .subtitle strong { color: var(--text); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { color: var(--text); border-color: var(--text); }
+    .btn-active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-active:hover { color: var(--primary-fg); border-color: var(--primary); opacity: 0.92; }
+
+    .progress-box { margin-top: 16px; }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.28s ease;
+    }
+    .milestone { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .controls { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .tab-count { opacity: 0.8; font-size: 12px; }
+
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+    .item.done { border-color: var(--success-line); opacity: 0.86; }
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .check-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-wrap input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    .item-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 3px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      flex-shrink: 0;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-line); }
+    .badge-success { background: var(--success-soft); color: var(--success); border-color: var(--success-line); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-line); }
+    .badge-accent  { background: var(--accent-soft);  color: var(--accent);  border-color: var(--accent-line); }
+
+    .item-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .item.done .item-title { text-decoration: line-through; color: var(--muted); }
+    .item-short { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .details-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.22s ease;
+    }
+    .details-panel.open { grid-template-rows: 1fr; }
+    .details-inner { overflow: hidden; }
+    .details-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .details-box { margin-left: 32px; }
+    }
+    .details-box ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+    }
+    .tip-box {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tip-box strong { color: var(--text); }
+
+    h2 { margin: 0 0 2px; font-size: 16px; }
+    .ref-sub { margin: 0; font-size: 12px; color: var(--muted); }
+    .ref-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 14px 0 12px; padding-bottom: 2px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .subcard {
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+    }
+    .subcard.hi-success { border-color: var(--success-line); }
+    .subcard.hi-primary { border-color: var(--primary-line); }
+    .subcard.hi-warning { border-color: var(--warning-line); }
+    .subcard-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    .subcard-big { font-size: 17px; font-weight: 700; margin: 2px 0 4px; color: var(--text); }
+    .subcard p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    td.key { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; color: var(--text); }
+    td.note { color: var(--muted); }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    .note-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .note-box strong { color: var(--text); }
+
+    .footer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .ver { text-align: center; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <header class="card">
+      <div class="header-top">
+        <div style="min-width:0; flex:1;">
+          <div class="meta-row">
+            <span class="pill-primary">無課專屬</span>
+            <span class="meta-text">只收到「開封」・不塞後期雜訊</span>
+          </div>
+          <h1>《燕雲十六聲》新手開荒 Space</h1>
+          <p class="subtitle">
+            照著打勾就能順順玩到開封。每項右側都有 <strong>Hint</strong>，點開才看詳細說明，避免一次看太多字。
+          </p>
+        </div>
+        <div class="header-actions">
+          <button id="themeBtn" type="button" class="btn" title="切換深色／淺色">深色／淺色</button>
+          <button id="resetBtn" type="button" class="btn">重置勾選</button>
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-head">
+          <span class="meta-text">開荒進度（自動儲存在本機瀏覽器）</span>
+          <span id="progressText" class="mono" style="font-weight:600;">0 / 0</span>
+        </div>
+        <div class="track">
+          <div id="progressBar" class="fill"></div>
+        </div>
+        <p id="milestoneMsg" class="milestone">剛出發？先把「1. 開局設定」打勾就好。</p>
+      </div>
+    </header>
+
+    <!-- Controls -->
+    <div class="controls">
+      <nav id="tabs" class="tabs" aria-label="階段篩選"></nav>
+      <button id="toggleAllBtn" type="button" class="btn" style="align-self:flex-start;">展開全部 Hint</button>
+    </div>
+
+    <!-- Checklist -->
+    <main id="checklistContainer" class="list"></main>
+
+    <!-- Quick Reference -->
+    <section class="card">
+      <h2>新手速查（時間 / Xbox / 武器 / 道具）</h2>
+      <p class="ref-sub">點分頁切換，需要時再看就好，不干擾上面的 Check List。</p>
+      <div id="refTabs" class="ref-tabs"></div>
+      <div id="refContent"></div>
+    </section>
+
+    <!-- Footer reminders -->
+    <footer class="card">
+      <div class="footer-head">
+        <h2 style="font-size:15px;">無課心態小提醒（看完就可以關掉攻略了）</h2>
+        <span class="meta-text">止步開封</span>
+      </div>
+      <div class="grid-3">
+        <div class="subcard">
+          <div class="subcard-title">不逼 100% 舔圖</div>
+          <p>小遊戲沒興趣就跳過，這階段以開心跑主線與順路開寶箱為主。</p>
+        </div>
+        <div class="subcard">
+          <div class="subcard-title">貨幣別亂花</div>
+          <p>「長鳴玉」先留著，前期最值得一次投資的是通用心法《易水歌》。</p>
+        </div>
+        <div class="subcard">
+          <div class="subcard-title">到開封後再更新</div>
+          <p>把這頁加到桌面捷徑，之後有更新只要重新整理（F5）就是最新版。</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="ver">《燕雲十六聲》個人開荒指南・進度自動儲存於此裝置瀏覽器</div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'wwm_f2p_kaifeng_checklist_v1';
+    const THEME_KEY = 'wwm_f2p_theme_v1';
+
+    const STAGES = [
+      { id: 'all', label: '全部' },
+      { id: 'start', label: '1. 開局設定' },
+      { id: 'qinghe', label: '2. 清河必拿' },
+      { id: 'avoid', label: '3. 資源避坑' },
+      { id: 'kaifeng', label: '4. 進軍開封' }
+    ];
+
+    const ITEMS = [
+      {
+        id: 'difficulty', stage: 'start', badge: '推薦', badgeType: 'primary',
+        title: '難度選「推薦」或「劇情」＋開啟輔助卸勢',
+        short: '先順順體驗戰鬥與劇情，不用一開始就跟 Boss 硬扛。',
+        details: [
+          '初次接觸動作遊戲建議選「推薦難度」；只想輕鬆看劇情就選「劇情難度」（之後都能調整）。',
+          '到設定裡開啟「輔助瞄準」與「輔助卸勢」（手機版通常預設開啟），Boss 戰彈反與命中率會舒服非常多。',
+          '社交傾向如果喜歡像單機一樣安靜探索，選「天涯獨行」即可，減少世界頻道干擾。'
+        ],
+        tip: '序章的 Boss 戰打不過可以選擇跳過，一樣拿得到獎勵，只會少一個榮譽稱號。'
+      },
+      {
+        id: 'talent', stage: 'start', badge: '推薦', badgeType: 'primary',
+        title: '志趣天賦二選一：選「酒行劍令」',
+        short: '玩投壺小遊戲更輕鬆，另一個「能言善辯」之後也能解鎖。',
+        details: [
+          '創角取名時會要求從「酒行劍令」與「能言善辯」選一個。',
+          '「酒行劍令」能縮短投壺時的瞄準時間，大世界遇到投壺挑戰會省力很多。',
+          '這兩個都不影響戰鬥數值；進遊戲後透過探索累積對應志趣屬性，沒選的那個也能陸續解鎖。'
+        ],
+        tip: '如果不小心選成「能言善辯」完全沒關係，不用重練！'
+      },
+      {
+        id: 'first_weapon', stage: 'start', badge: '必拿', badgeType: 'success',
+        title: '前期武器選擇：優先拿奶扇《明川藥典》',
+        short: '自帶回血續航，搭配初始長劍就是零課最穩開荒組合。',
+        details: [
+          '開局四選一或找 NPC 齊聲（齊生）兌換武學時，非常推薦先拿扇子《明川藥典》。',
+          '單人探索與打 Boss 最容易缺血，能自己補血能大幅減少一直喝藥或卡關的挫折感。',
+          '副手直接搭初始送的長劍（《無名劍法》）就能輕鬆推完整張清河地圖。'
+        ],
+        tip: '前期不用急著偷師傘或雙刀，操作要求較高，順順推到開封再換流派也來得及。'
+      },
+      {
+        id: 'waystones', stage: 'qinghe', badge: '省力', badgeType: 'accent',
+        title: '沿路順手開「界碑」（傳送點）與聽風辨位',
+        short: '先開傳送點比解支線重要，趕路效率差超多。',
+        details: [
+          '每走到新區域，先打開附近發光的「界碑」解鎖地圖迷霧與傳送功能。',
+          '跑圖時多用「聽風辨位」（Xbox 長按 R3／PC 預設 V 鍵），能高亮附近的寶箱、機關與收集物（蹊蹺）。',
+          '路過看到貓咪或發光蝴蝶可以順手互動一下，能輕鬆累積清河的區域探索度。'
+        ],
+        tip: '不用刻意繞遠路清光整張地圖，看到在視野內順手摸一下就好。'
+      },
+      {
+        id: 'qisheng', stage: 'qinghe', badge: '必拿', badgeType: 'success',
+        title: '把路邊撿到的「蹊蹺」交給 NPC 齊聲（齊生）',
+        short: '位在將軍祠右下角不遠處，換永久屬性與跑圖神技。',
+        details: [
+          '大世界看到的蜂窩、蟋蟀、蛤蟆等收集物統稱「蹊蹺」。',
+          '拿去找將軍祠附近的齊聲，可以兌換永久基礎屬性（氣血、精元、耐力、防禦上限）。',
+          '記得優先解鎖御風奇術「飛簷逐影」，衝刺速度變快、還能直接水上飄過河！'
+        ],
+        tip: '這是無課最穩定、最不肝的永久變強管道，有空回將軍祠就順便交一交。'
+      },
+      {
+        id: 'early_mystic', stage: 'qinghe', badge: '必拿', badgeType: 'success',
+        title: '順著主線拿到 2 個神級工具奇術',
+        short: '浣石浦「金玉手」＋神仙渡「攝星拿月」，解謎戰鬥都好用。',
+        details: [
+          '「金玉手」（定身）：離開將軍祠前往「浣石浦」路上，與不能動的 NPC 嚴老頭互動即可學會。能定住怪物創造輸出空檔，解任務也很常用。',
+          '「攝星拿月」（遠距偷取）：到「神仙渡」廣場找仇越海，跟完一段劇情事件即可取得。可以遠距離拿寶箱／道具，戰鬥施展過程還有短暫無敵時間可保命。',
+          '這兩個奇術都在清河主線沿途，完全不會迷路。'
+        ],
+        tip: '卡機關時常忘記這兩招，看到怪在亂跑就定他，看到難接近的寶箱就隔空偷。'
+      },
+      {
+        id: 'lightness', stage: 'qinghe', badge: '省力', badgeType: 'accent',
+        title: '解鎖清河大輕功《颯沓流星》',
+        short: '在隱月山接任務〈暮雲何物〉，清河探索度升到 4 等就能飛。',
+        details: [
+          '前往清河的「隱月山」觸發任務〈暮雲何物〉，會再次遇到漁翁仇越海。',
+          '完成任務先拿到輕功《颯沓流星》，接著把清河區域探索度提升到 4 等領取「暮雲佩」。',
+          '交回暮雲佩後就能在清河自由使用大輕功飛行，跑圖體感直接升級成另一個遊戲！'
+        ],
+        tip: '如果只想快點去開封，探索度 4 等可以先隨緣湊，開寶箱、解界碑、摸貓都加很多。'
+      },
+      {
+        id: 'no_farm_gear', stage: 'avoid', badge: '避坑', badgeType: 'warning',
+        title: '40 級前別死刷裝備，心力（體力）先刷據點',
+        short: '前期裝備換太快，把體力留著換「烏金鐵」與強化素材更划算。',
+        details: [
+          '角色升級很快，前期刷到的好裝備往往用沒幾天就淘汰了，穿任務送的過渡裝完全夠打。',
+          '遊戲的體力叫「心力」，只要維持在「不要滿到溢出」的狀態即可，前期優先用來刷「據點」囤烏金鐵（升級奇術用）。',
+          '淘汰掉的舊裝備別亂賣或丟掉，放進「武庫」可以疊加基礎屬性。'
+        ],
+        tip: '「疊音」是強化裝備欄位本身，換新裝備會完全繼承，有材料就放心點。'
+      },
+      {
+        id: 'bgan_shop', stage: 'avoid', badge: '必做', badgeType: 'success',
+        title: '每週去「不肝商店」搬免費養成素材',
+        short: '用探索拿到的代幣「幺魚」，每週換振玉、心法箱與裝備匣。',
+        details: [
+          '不用刻意刷怪，平常跑圖、解任務、玩小遊戲拿到的「幺魚」就能在這邊消費。',
+          '每週刷新時記得把關鍵養成資源（振玉、心法箱等）換掉，這是無課跟上進度的核心。',
+          '缺基礎製作材料時，也可以直接去城鎮雜貨商購買，不用滿地圖採集。'
+        ],
+        tip: '一個禮拜只花幾分鐘點一點，不用把每天玩得像上班打卡。'
+      },
+      {
+        id: 'inner_way_tip', stage: 'avoid', badge: '避坑', badgeType: 'warning',
+        title: '長鳴玉別亂花：留 5000 換萬用神級心法《易水歌》',
+        short: '所有武器流派都通用的增傷＋治療心法，前期存到第一個就換它。',
+        details: [
+          '《易水歌》效果：攻擊或治療時有 80% 機率疊加傷害或治療加成，從前期一路用到後期都不會過時。',
+          '取得方式：到未央城找商人「糖寶」，用 5000「長鳴玉」兌換（之後開到開封也能順便處理）。',
+          '其他不確定要不要用的心法，可以先留著別亂升；之後不用的心法可以回收換書票，不怕養錯。'
+        ],
+        tip: '無課前期最大的資源陷阱就是把長鳴玉拿去亂買抽獎或雜物，先守住這 5000！'
+      },
+      {
+        id: 'sick_tip', stage: 'avoid', badge: '小技巧', badgeType: 'accent',
+        title: '如果角色「生病」跑不動，發世界頻道求醫就好',
+        short: '左上角出現紅字異常不用慌，免費給熱心玩家治。',
+        details: [
+          '探索時摔傷、中毒或淋雨可能會生病，導致體力條受影響或移動變慢。',
+          '點左上角異常圖示或右下角「尋醫問診」→ 發佈到世界頻道，通常很快就有青溪（醫者）玩家免費來幫你治好。',
+          '另外記得升級藥匣帶足金瘡藥，容錯率會高很多。'
+        ],
+        tip: '生病跟通緝都是江湖趣味系統，遇到當成小插曲就好。'
+      },
+      {
+        id: 'reach_kaifeng', stage: 'kaifeng', badge: '目標', badgeType: 'primary',
+        title: '放心推主線進「開封」，不會錯過清河內容',
+        short: '開封會解鎖更多功能與地圖，清河沒解完的隨時都能傳回去。',
+        details: [
+          '很多新手怕「推主線會鎖掉支線或寶箱」而一直卡在清河——完全不會！隨時可以打開地圖傳回清河補探索。',
+          '進開封條件：完成第一章主線（含打贏 Boss）＋ 角色達到 32 級，再到碼頭找船夫即可出發。',
+          '到開封後再根據自己打起來的手感，決定要不要換更帥或更順手的主力武器。'
+        ],
+        tip: '恭喜！抵達開封代表你已經度過最容易迷惘的新手期了。'
+      },
+      {
+        id: 'unlock_steal', stage: 'kaifeng', badge: '解鎖', badgeType: 'success',
+        title: '抵達開封後解鎖「偷師」系統',
+        short: '不用退門派就能偷學別派武學，想玩什麼武器更自由。',
+        details: [
+          '推進主線到開封附近後會開放「偷師」玩法，可以用「游龍鑰」（升級突破與部分據點首通會送）開啟各處偷師地窖。',
+          '拿到偷師資格後就能自由收集你喜歡的劍法、刀法、槍法、傘或雙刀，無課也能玩齊全武學。',
+          '到這一步，你的新手開荒任務就圓滿達標囉！'
+        ],
+        tip: '做到這格就可以先收合這個 Space，放心照自己的節奏逛江湖了！'
+      }
+    ];
+
+    const REF_TABS = [
+      { id: 'time', label: '時間預估' },
+      { id: 'xbox', label: 'Xbox 操作' },
+      { id: 'weapons', label: '武器說明' },
+      { id: 'items', label: '道具與貨幣' }
+    ];
+
+    let state = { checked: {}, openHints: {}, activeStage: 'all', activeRefTab: 'time' };
+
+    function loadTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+      updateThemeBtn();
+    }
+    function updateThemeBtn() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const isDark = cur === 'dark' || (!cur && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.getElementById('themeBtn').textContent = isDark ? '切換淺色' : '切換深色';
+    }
+    document.getElementById('themeBtn').onclick = () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const isDark = cur === 'dark' || (!cur && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(THEME_KEY, next);
+      updateThemeBtn();
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') state.checked = parsed.checked || {};
+        }
+      } catch (e) { state.checked = {}; }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ checked: state.checked })); } catch (e) {}
+    }
+
+    function updateProgress() {
+      const total = ITEMS.length;
+      const done = ITEMS.filter(i => !!state.checked[i.id]).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressText').textContent = `${done} / ${total}（${pct}%）`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const msg = document.getElementById('milestoneMsg');
+      if (done === 0) msg.textContent = '剛出發？先把「1. 開局設定」打勾就好。';
+      else if (done < 4) msg.textContent = '開局順暢！接下來沿著清河主線順路撿東西。';
+      else if (done < 8) msg.textContent = '進度不錯，奇術與大輕功拿到後跑圖會爽很多。';
+      else if (done < total) msg.textContent = '避坑觀念都到位了，放心推主線進開封吧！';
+      else msg.textContent = '全部達標！你已經順利畢業到開封，可以開心自由探索江湖了。';
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById('tabs');
+      tabsEl.innerHTML = '';
+      STAGES.forEach(st => {
+        const list = st.id === 'all' ? ITEMS : ITEMS.filter(i => i.stage === st.id);
+        const done = list.filter(i => !!state.checked[i.id]).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tab ${state.activeStage === st.id ? 'active' : ''}`;
+        btn.innerHTML = `<span>${st.label}</span><span class="mono tab-count">${done}/${list.length}</span>`;
+        btn.onclick = () => { state.activeStage = st.id; renderTabs(); renderList(); };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderList() {
+      const container = document.getElementById('checklistContainer');
+      container.innerHTML = '';
+      const visible = state.activeStage === 'all' ? ITEMS : ITEMS.filter(i => i.stage === state.activeStage);
+
+      visible.forEach(item => {
+        const isDone = !!state.checked[item.id];
+        const isOpen = !!state.openHints[item.id];
+
+        const article = document.createElement('article');
+        article.className = `item ${isDone ? 'done' : ''}`;
+
+        const top = document.createElement('div');
+        top.className = 'item-top';
+
+        const checkWrap = document.createElement('label');
+        checkWrap.className = 'check-wrap';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = isDone;
+        cb.onchange = () => {
+          state.checked[item.id] = cb.checked;
+          saveState(); updateProgress(); renderTabs(); renderList();
+        };
+        checkWrap.appendChild(cb);
+
+        const body = document.createElement('div');
+        body.className = 'item-body';
+        body.onclick = () => { state.openHints[item.id] = !state.openHints[item.id]; updateToggleAllBtn(); renderList(); };
+        body.innerHTML = `
+          <div class="title-row">
+            <span class="badge badge-${item.badgeType}">${item.badge}</span>
+            <h3 class="item-title">${item.title}</h3>
+          </div>
+          <p class="item-short">${item.short}</p>
+        `;
+
+        const hintBtn = document.createElement('button');
+        hintBtn.type = 'button';
+        hintBtn.className = `btn ${isOpen ? 'btn-active' : ''}`;
+        hintBtn.textContent = isOpen ? 'Hint ▲' : 'Hint ▼';
+        hintBtn.onclick = () => { state.openHints[item.id] = !state.openHints[item.id]; updateToggleAllBtn(); renderList(); };
+
+        top.appendChild(checkWrap);
+        top.appendChild(body);
+        top.appendChild(hintBtn);
+        article.appendChild(top);
+
+        const panel = document.createElement('div');
+        panel.className = `details-panel ${isOpen ? 'open' : ''}`;
+        const inner = document.createElement('div');
+        inner.className = 'details-inner';
+        const listHtml = item.details.map(d => `<li>${d}</li>`).join('');
+        const tipHtml = item.tip ? `<div class="tip-box"><strong>小叮嚀：</strong>${item.tip}</div>` : '';
+        inner.innerHTML = `<div class="details-box"><ul>${listHtml}</ul>${tipHtml}</div>`;
+        panel.appendChild(inner);
+        article.appendChild(panel);
+
+        container.appendChild(article);
+      });
+    }
+
+    function updateToggleAllBtn() {
+      const allOpen = ITEMS.every(i => !!state.openHints[i.id]);
+      document.getElementById('toggleAllBtn').textContent = allOpen ? '收合全部 Hint' : '展開全部 Hint';
+    }
+
+    document.getElementById('toggleAllBtn').onclick = () => {
+      const allOpen = ITEMS.every(i => !!state.openHints[i.id]);
+      ITEMS.forEach(i => { state.openHints[i.id] = !allOpen; });
+      updateToggleAllBtn();
+      renderList();
+    };
+
+    document.getElementById('resetBtn').onclick = () => {
+      if (!confirm('確定要清除所有勾選進度嗎？')) return;
+      state.checked = {};
+      saveState(); updateProgress(); renderTabs(); renderList();
+    };
+
+    function renderRefTabs() {
+      const el = document.getElementById('refTabs');
+      el.innerHTML = '';
+      REF_TABS.forEach(tab => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tab ${state.activeRefTab === tab.id ? 'active' : ''}`;
+        btn.textContent = tab.label;
+        btn.onclick = () => { state.activeRefTab = tab.id; renderRefTabs(); renderRefContent(); };
+        el.appendChild(btn);
+      });
+    }
+
+    function renderRefContent() {
+      const el = document.getElementById('refContent');
+      if (state.activeRefTab === 'time') {
+        el.innerHTML = `
+          <div class="grid-3">
+            <div class="subcard">
+              <div class="meta-text">直衝主線派</div>
+              <div class="subcard-big mono">6～10 小時</div>
+              <p>只跟主線走、不特別舔圖。需打完第一章並達 32 級才能搭船進開封。</p>
+            </div>
+            <div class="subcard hi-primary">
+              <div class="meta-text">順路探索派（推薦）</div>
+              <div class="subcard-big mono">15～25 小時</div>
+              <p>照這個 Space 解鎖奇術、清河大輕功、邊逛邊開寶箱，約 1～2 週輕鬆到。</p>
+            </div>
+            <div class="subcard">
+              <div class="meta-text">完美收集派</div>
+              <div class="subcard-big mono">40～80+ 小時</div>
+              <p>把清河地圖、支線與小遊戲全部清光；不用逼自己這樣玩。</p>
+            </div>
+          </div>
+          <div class="note-box"><strong>進開封條件：</strong>完成第一章主線（含打贏 Boss）＋ 角色達到 <strong>32 級</strong> → 去碼頭找船夫即可前往開封。</div>
+        `;
+      } else if (state.activeRefTab === 'xbox') {
+        el.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>動作</th><th>Xbox 按鍵（預設）</th><th>新手備註</th></tr></thead>
+              <tbody>
+                <tr><td>輕攻擊</td><td class="key">X</td><td class="note">一般連段</td></tr>
+                <tr><td>重攻擊／蓄力</td><td class="key">Y（按住）</td><td class="note">破防與爆發輸出</td></tr>
+                <tr><td>卸勢（彈反）</td><td class="key">RB</td><td class="note">最常用！紅光閃時按；建議開「輔助卸勢」</td></tr>
+                <tr><td>格擋／防禦</td><td class="key">LB</td><td class="note">擋不住時按 B 閃避</td></tr>
+                <tr><td>閃避／衝刺</td><td class="key">B</td><td class="note">長按可飛簷走壁</td></tr>
+                <tr><td>跳躍／大輕功</td><td class="key">A（長按）</td><td class="note">清河探索度 4 後可飛</td></tr>
+                <tr><td>處決</td><td class="key">Y + B</td><td class="note">敵人真氣條空時按</td></tr>
+                <tr><td>武學技輪盤</td><td class="key">LT + 按鍵</td><td class="note">放武器技能、雙武器技</td></tr>
+                <tr><td>奇術輪盤</td><td class="key">RT + X/Y/B/A</td><td class="note">放金玉手、攝星拿月等奇術</td></tr>
+                <tr><td>切弓箭</td><td class="key">LT + RT</td><td class="note">遠距解機關、射靶</td></tr>
+                <tr><td>用藥／換道具</td><td class="key">十字鍵 ↑ / ←→</td><td class="note">長按 ↑ 開道具輪盤</td></tr>
+                <tr><td>換武器／收刀</td><td class="key">十字鍵 ↓</td><td class="note">長按收刀</td></tr>
+                <tr><td>鎖定／聽風辨位</td><td class="key">按 R3（右類比）</td><td class="note">長按 R3 高亮寶箱與蹊蹺</td></tr>
+                <tr><td>功能輪盤／選單</td><td class="key">Back / Start</td><td class="note">地圖、背包、設定都在這</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box">
+            <div style="margin-bottom:4px;"><strong>手把技巧 1：</strong>習慣魂類（艾爾登法環）的話，可到設定改成「LB 彈反、RB 輕攻」會更順手。</div>
+            <div><strong>手把技巧 2：</strong>選單太小不好點時，開啟設定裡的「輔助游標（Assist Cursor）」，按住 <strong>LB + RB</strong> 就能用搖桿當滑鼠點！</div>
+          </div>
+        `;
+      } else if (state.activeRefTab === 'weapons') {
+        el.innerHTML = `
+          <div class="grid-2">
+            <div class="subcard hi-success">
+              <div class="title-row" style="justify-content:space-between;"><span class="subcard-title" style="margin:0;">扇子《明川藥典》</span><span class="badge badge-success">開荒必拿</span></div>
+              <p>能自己補血、續航極高。單人打 Boss 或探索不熟彈反時，容錯率全武器最高。</p>
+            </div>
+            <div class="subcard hi-primary">
+              <div class="title-row" style="justify-content:space-between;"><span class="subcard-title" style="margin:0;">長劍《無名劍法》</span><span class="badge badge-primary">初期主力</span></div>
+              <p>開局自帶，手感均衡、揮砍俐落還有劍氣。搭「奶扇」就是零課最穩開荒組合。</p>
+            </div>
+            <div class="subcard">
+              <div class="subcard-title">槍（八方風雷槍等）</div>
+              <p>攻擊距離長、範圍穩，偏坦克／輔助，也能跟長劍搭著用。</p>
+            </div>
+            <div class="subcard">
+              <div class="subcard-title">陌刀／大刀《嗟夫刀法》</div>
+              <p>單下傷害高、霸體感強，但攻速較慢，適合喜歡重擊手感的玩家。</p>
+            </div>
+            <div class="subcard">
+              <div class="subcard-title">傘《九重春色》</div>
+              <p>遠程風箏與空中攻擊很帥，但操作節奏較特別，建議到開封後再偷師來玩。</p>
+            </div>
+            <div class="subcard">
+              <div class="subcard-title">雙刀／繩鏢</div>
+              <p>攻速快、動作華麗（雙刀偏 PvP），但前期身板脆、上手門檻高，新手先放著。</p>
+            </div>
+          </div>
+          <div class="note-box"><strong>切武器提醒：</strong>可同時帶兩把武器，戰鬥中按十字鍵 <strong>↓</strong> 切換——殘血切扇子補一下、補滿切回劍繼續砍！</div>
+        `;
+      } else {
+        el.innerHTML = `
+          <div class="stack">
+            <div class="subcard"><div class="subcard-title">藥品（金瘡藥／藥匣）</div><p>戰鬥補血用（十字鍵 ↑）。平時撿到的草藥可拿去升級藥匣上限，讓你能帶更多瓶。</p></div>
+            <div class="subcard"><div class="subcard-title">蹊蹺（蜂窩／蟋蟀／蛤蟆等）</div><p>清河路上發光的各種小東西。拿去將軍祠找 NPC「齊聲」交，換永久血量、耐力與水上飄。</p></div>
+            <div class="subcard hi-warning"><div class="subcard-title">長鳴玉（重要貨幣・別亂花！）</div><p>探索與任務送的珍貴免費幣。前期先存 5000 換通用心法《易水歌》，不要亂抽獎。</p></div>
+            <div class="subcard"><div class="subcard-title">幺魚（不肝商店代幣）</div><p>平常玩遊戲自然累積，每週到「不肝商店」換振玉、心法箱等養成素材。</p></div>
+            <div class="subcard"><div class="subcard-title">烏金鐵／振玉（強化素材）</div><p>烏金鐵用來升級奇術（刷據點取得）；振玉與疊音素材用來強化裝備欄位（換裝會繼承）。</p></div>
+            <div class="subcard"><div class="subcard-title">游龍鑰（偷師鑰匙）</div><p>打開各處「偷師地窖」的關鍵鑰匙，靠等級突破與部分據點首通獲得，拿到別亂丟。</p></div>
+          </div>
+        `;
+      }
+    }
+
+    loadTheme();
+    loadState();
+    updateProgress();
+    renderTabs();
+    renderList();
+    updateToggleAllBtn();
+    renderRefTabs();
+    renderRefContent();
+  </script>
+</body>
+</html>
