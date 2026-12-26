@@ -386,6 +386,35 @@
     td.key { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; color: var(--text); }
     td.note { color: var(--muted); }
     .stack { display: flex; flex-direction: column; gap: 8px; }
+    .item-ref-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+    }
+    .item-ref-card.hi-warning { border-color: var(--warning-line); }
+    .item-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #1d292d;
+    }
+    .item-ref-body { min-width: 0; flex: 1; }
+    .item-ref-body .subcard-title { margin-bottom: 3px; }
+    .item-ref-body p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .item-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 500;
+    }
     .note-box {
       margin-top: 10px;
       padding: 10px 12px;
@@ -899,13 +928,56 @@
       } else {
         el.innerHTML = `
           <div class="stack">
-            <div class="subcard"><div class="subcard-title">藥品（金瘡藥／藥匣）</div><p>戰鬥補血用（十字鍵 ↑）。平時撿到的草藥可拿去升級藥匣上限，讓你能帶更多瓶。</p></div>
-            <div class="subcard"><div class="subcard-title">蹊蹺（蜂窩／蟋蟀／蛤蟆等）</div><p>清河路上發光的各種小東西。拿去將軍祠找 NPC「齊聲」交，換永久血量、耐力與水上飄。</p></div>
-            <div class="subcard hi-warning"><div class="subcard-title">長鳴玉（重要貨幣・別亂花！）</div><p>探索與任務送的珍貴免費幣。前期先存 5000 換通用心法《易水歌》，不要亂抽獎。</p></div>
-            <div class="subcard"><div class="subcard-title">幺魚（不肝商店代幣）</div><p>平常玩遊戲自然累積，每週到「不肝商店」換振玉、心法箱等養成素材。</p></div>
-            <div class="subcard"><div class="subcard-title">烏金鐵／振玉（強化素材）</div><p>烏金鐵用來升級奇術（刷據點取得）；振玉與疊音素材用來強化裝備欄位（換裝會繼承）。</p></div>
-            <div class="subcard"><div class="subcard-title">游龍鑰（偷師鑰匙）</div><p>打開各處「偷師地窖」的關鍵鑰匙，靠等級突破與部分據點首通獲得，拿到別亂丟。</p></div>
+            <div class="item-ref-card">
+              <img class="item-icon" src="assets/items/item_medicine.jpg" alt="藥品（金瘡藥／藥匣）示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">藥品（金瘡藥／藥匣）</div>
+                <p>戰鬥補血用（十字鍵 ↑）。平時撿到的草藥可拿去升級藥匣上限，讓你能帶更多瓶。</p>
+                <span class="item-tag">辨識特徵：青瓷藥葫蘆／紅蠟封口</span>
+              </div>
+            </div>
+            <div class="item-ref-card">
+              <img class="item-icon" src="assets/items/item_oddity.jpg" alt="蹊蹺示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">蹊蹺（蜂窩／蟋蟀／蛤蟆等）</div>
+                <p>清河路上發光的各種小東西。拿去將軍祠找 NPC「齊聲」交，換永久血量、耐力與水上飄。</p>
+                <span class="item-tag">辨識特徵：小地圖上是「帶翅膀的小蟲」圖示</span>
+              </div>
+            </div>
+            <div class="item-ref-card hi-warning">
+              <img class="item-icon" src="assets/items/item_echo_jade.jpg" alt="長鳴玉示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">長鳴玉（重要貨幣・別亂花！）</div>
+                <p>探索與任務送的珍貴免費幣。前期先存 5000 換通用心法《易水歌》，不要亂抽獎。</p>
+                <span class="item-tag">辨識特徵：中空翠綠色圓玉璧（像綠色甜甜圈）</span>
+              </div>
+            </div>
+            <div class="item-ref-card">
+              <img class="item-icon" src="assets/items/item_jade_fish.jpg" alt="幺魚示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">幺魚（不肝商店代幣）</div>
+                <p>平常玩遊戲自然累積，每週到「不肝商店」換振玉、心法箱等養成素材。</p>
+                <span class="item-tag">辨識特徵：青白玉雕小魚佩（附流蘇）</span>
+              </div>
+            </div>
+            <div class="item-ref-card">
+              <img class="item-icon" src="assets/items/item_ebon_iron.jpg" alt="烏金鐵與振玉示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">烏金鐵／振玉（強化素材）</div>
+                <p>烏金鐵用來升級奇術（刷據點取得）；振玉與疊音素材用來強化裝備欄位（換裝會繼承）。</p>
+                <span class="item-tag">辨識特徵：黑曜色鐵錠＋微光淺綠玉石</span>
+              </div>
+            </div>
+            <div class="item-ref-card">
+              <img class="item-icon" src="assets/items/item_dragon_key.jpg" alt="游龍鑰示意圖" loading="lazy" />
+              <div class="item-ref-body">
+                <div class="subcard-title">游龍鑰（偷師鑰匙）</div>
+                <p>打開各處「偷師地窖」的關鍵鑰匙，靠等級突破與部分據點首通獲得，拿到別亂丟。</p>
+                <span class="item-tag">辨識特徵：古銅金龍頭雕紋鑰匙</span>
+              </div>
+            </div>
           </div>
+          <div class="note-box"><strong>小提醒：</strong>以上圖示為依遊戲外觀特徵繪製的<strong>參考示意圖</strong>（避免盜圖或破圖），實際遊戲內背包圖示大同小異，很好對照！</div>
         `;
       }
     }
